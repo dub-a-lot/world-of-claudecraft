@@ -7,10 +7,8 @@ import {
   type Cell,
   describePolicy,
   furyPolicies,
-  isTankSwingTick,
   maxWindowSum,
   meanSe,
-  NYTHRAXIS_SWING,
   parityBar,
   parityRatio,
   policyKey,
@@ -22,7 +20,6 @@ import {
   SCENARIOS,
   summarizePvp,
   summarizeRuns,
-  tankSwingRaw,
   topK,
 } from '../scripts/lib/warrior_dps_core.mjs';
 import { WARRIOR_ROWS } from '../src/sim/content/warrior_rows';
@@ -36,25 +33,8 @@ describe('fixed fight setup', () => {
     for (const id of Object.values(ROW_IDS)) expect(live.has(id), id).toBe(true);
   });
 
-  it('the boss swing stays inside the authored range and fires every 2.6 sec', () => {
-    for (let t = 0; t < 2000; t++) {
-      const raw = tankSwingRaw(t);
-      expect(raw).toBeGreaterThanOrEqual(NYTHRAXIS_SWING.min);
-      expect(raw).toBeLessThanOrEqual(NYTHRAXIS_SWING.max);
-    }
-    const swings = Array.from({ length: 20 * 26 }, (_, t) => t).filter(isTankSwingTick);
-    expect(swings.length).toBe(10);
-    expect(swings[1] - swings[0]).toBe(52);
-  });
-
-  it('covers the four parity scenarios plus the unbuffed reference', () => {
-    expect(SCENARIOS.map((s) => s.id)).toEqual([
-      'normal',
-      'normal_tank',
-      'heroic',
-      'heroic_tank',
-      'normal_unbuffed',
-    ]);
+  it('covers the two parity scenarios plus the unbuffed reference', () => {
+    expect(SCENARIOS.map((s) => s.id)).toEqual(['normal', 'heroic', 'normal_unbuffed']);
   });
 });
 

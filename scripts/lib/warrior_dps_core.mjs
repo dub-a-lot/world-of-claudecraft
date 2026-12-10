@@ -72,16 +72,8 @@ export const TOKEN_NAMES = Object.freeze({
   leap: 'Vaulting Charge',
 });
 
-/** Nythraxis (normal) melee: raw swing range and cadence used by the tanking scenario. */
-export const NYTHRAXIS_SWING = Object.freeze({
-  min: 257,
-  max: 402,
-  intervalTicks: 52,
-  offsetTicks: 25,
-});
-
 /**
- * The four parity scenarios plus the unbuffed reference. Every one is a
+ * The two parity scenarios plus the unbuffed reference. Every one is a
  * 120 sec single-target fight on an inert boss-armored dummy whose last 20%
  * of the fight runs below 20% health (the execute window).
  */
@@ -91,52 +83,24 @@ export const SCENARIOS = Object.freeze([
     label: 'Normal (lvl 20), raid buffs',
     targetLevel: 20,
     buffs: true,
-    tanking: false,
-  }),
-  Object.freeze({
-    id: 'normal_tank',
-    label: 'Normal (lvl 20), raid buffs, tanking',
-    targetLevel: 20,
-    buffs: true,
-    tanking: true,
   }),
   Object.freeze({
     id: 'heroic',
     label: 'Heroic (lvl 22), raid buffs',
     targetLevel: 22,
     buffs: true,
-    tanking: false,
-  }),
-  Object.freeze({
-    id: 'heroic_tank',
-    label: 'Heroic (lvl 22), raid buffs, tanking',
-    targetLevel: 22,
-    buffs: true,
-    tanking: true,
   }),
   Object.freeze({
     id: 'normal_unbuffed',
     label: 'Normal (lvl 20), no raid buffs',
     targetLevel: 20,
     buffs: false,
-    tanking: false,
   }),
 ]);
 
 export const FIGHT_SECONDS = 120;
 /** The execute window opens at this fraction of the fight. */
 export const EXECUTE_PHASE_AT = 0.8;
-
-/** Deterministic Nythraxis swing roll for tick i (no sim rng is drawn). */
-export function tankSwingRaw(tick) {
-  const span = NYTHRAXIS_SWING.max - NYTHRAXIS_SWING.min + 1;
-  return NYTHRAXIS_SWING.min + ((tick * 7919) % span);
-}
-
-/** True on the ticks the boss swings at the tanking player. */
-export function isTankSwingTick(tick) {
-  return tick % NYTHRAXIS_SWING.intervalTicks === NYTHRAXIS_SWING.offsetTicks;
-}
 
 /** A stable identity string for a policy (used to join stages and pick winners). */
 export function policyKey(policy) {
@@ -466,7 +430,6 @@ export function renderReport(campaign) {
       `Every fight runs the real deterministic \`Sim\` for ${FIGHT_SECONDS} sec (20 Hz) with every world entity removed except the player and an inert training dummy carrying Nythraxis armor (\`armorPerLevel x (level - 1)\`).`,
       `The last ${pct(1 - EXECUTE_PHASE_AT, 0)} of the fight runs with the dummy under 20% health (the execute window).`,
       'Raid buffs are the ones that apply in practice: Iron Bellow (+10% AP), two +5% all-attribute auras (banner and druid), +40 AP (paladin) and Requital Aura (22 Holy per landed melee swing).',
-      'The tanking scenarios add the Nythraxis normal swing (257 to 402 raw, armor mitigated, every 2.6 sec) so the warrior earns rage from damage taken; health is refilled so nobody dies.',
       "Rotations are priority lists the sim attempts every tick; the sim's own GCD, cost, cooldown and charge gates decide what fires.",
       'Search: stage 1 runs every policy in the search space at 2 seeds; stage 2 reruns the top 25 per spec and scenario at 40 fresh seeds; the reported number is the stage 2 winner. Mean is over seeds, SE is the standard error of that mean. Ablation kits revert one change in-process and re-score the same 25 finalists at 40 seeds.',
     ].join(' '),

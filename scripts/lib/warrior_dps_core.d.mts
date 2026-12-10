@@ -28,7 +28,6 @@ export interface Scenario {
   readonly label: string;
   readonly targetLevel: number;
   readonly buffs: boolean;
-  readonly tanking: boolean;
 }
 
 export interface FightRecord {
@@ -73,8 +72,6 @@ export const SCENARIOS: readonly Scenario[];
 export const FIGHT_SECONDS: number;
 export const EXECUTE_PHASE_AT: number;
 
-export function tankSwingRaw(tick: number): number;
-export function isTankSwingTick(tick: number): boolean;
 export function policyKey(policy: Policy): string;
 export function armsPolicies(): Policy[];
 export function furyPolicies(): Policy[];

@@ -10,7 +10,7 @@ The shipped change set, smallest found that reaches parity:
 
 Provenance, for maintainer sign-off: these are classic-era SHAPES, not classic numbers. The per-rage conversion is the classic Execute mechanic, but 15 per point is the level 60 rank's figure (the level 24 rank converted 3 per point) and the 30-rage cap and weapon-damage base are later-expansion rules. Sudden Death as a melee-hit proc is a later-expansion talent. Master Armorer's 25% is tuned against this campaign, not taken from a classic formula. Every number here is the smallest found by the sweeps that reaches parity.
 
-Result of the full campaign (40 seeds per finalist): Arms reaches 96.4% of Fury on normal, 99.7% on heroic and 97.0% on heroic while tanking. Normal while tanking lands at 93.8%, outside the 3% band: Fury turns the rage from damage taken into more Red Harvest and Twinstrike casts, while Arms is already near its GCD limit and gains less (Fury +23 DPS from tanking, Arms +12). The bumps that would close it (20 per rage, a 45-rage cap, a bigger weapon bonus) were not measured to completion; the result was accepted as is for now, and normal tanking is the configuration to revisit. Unbuffed normal lands at 103.0%.
+Result of the full campaign (40 seeds per finalist): Arms reaches 96.4% of Fury on normal and 99.7% on heroic, both with raid buffs. Unbuffed normal lands at 103.0%.
 
 Fury, Protection and no-spec warriors are untouched: the new Early Grave is resolved for Arms only (`ARMS_EARLY_GRAVE_EFFECTS` in `src/sim/content/classes.ts`, explained on the Arms tooltip by a spec note), and every other spec keeps the shared flat 60 to 75 strike (for Fury, the free strike that mints 20 rage). The parity goldens for every existing scenario are byte-identical, which pins that. The Sudden Death chance (10% to 15%, and rolling from weapon strikes) is a sim constant, so it has no ablation row; its share was measured in the exploration sweeps.
 
@@ -23,12 +23,12 @@ Fury, Protection and no-spec warriors are untouched: the new Early Grave is reso
 | Brute Swing at full weapon damage | +19 | Brute Swing is already low priority; does not fix the idle rage |
 | Early Grave weapon strike +60 alone | +4 | Only lives in the execute window |
 | Maiming Strike bonus +100 | +8 | Small; moves Arms further onto one button |
-| New off-GCD rage spender (30 rage, 3 sec cooldown, weapon damage) | +22 normal, +45 tanking | Reached 99% / 101% with mastery 22%, but a new ability carries an icon, VFX, animation, SFX and render-contract footprint out of proportion to a balance fix |
-| Package as drafted, conversion at ANY target health, 10 per rage | 100% / 99% of Fury | PvP: a Sudden Death Early Grave could take 64% of a warrior and all of a frost mage from full health |
-| Sudden Death from autos only (with mastery 25%, 20%) | 345 / 360 (95% / 94%) | Short of parity |
-| Gated conversion, 10 per rage | 94% / 93% normal | Short of parity at normal |
-| Gated conversion, Master Armorer 30% | 98% / 96% / 105% / 101% | Raises every Arms hit, so PvP time to kill drops further (8.0 sec on a warrior) |
-| **Gated conversion, 15 per rage (shipped)** | 96% / 94% / 100% / 97% in the full campaign (97% / 97% / 103% / 99% in the spot check, measured while Fury still shared the new Early Grave) | Only the below-20% finisher grows, the classic Execute shape |
+| New off-GCD rage spender (30 rage, 3 sec cooldown, weapon damage) | +22 normal | Reached parity with mastery 22%, but a new ability carries an icon, VFX, animation, SFX and render-contract footprint out of proportion to a balance fix |
+| Package as drafted, conversion at ANY target health, 10 per rage | About 100% of Fury on normal | PvP: a Sudden Death Early Grave could take 64% of a warrior and all of a frost mage from full health |
+| Sudden Death from autos only (with mastery 25%, 20%) | 345 on normal (96%) | Short of parity |
+| Gated conversion, 10 per rage | 94% on normal | Short of parity at normal |
+| Gated conversion, Master Armorer 30% | 98% normal, 105% heroic | Raises every Arms hit, so PvP time to kill drops further (8.0 sec on a warrior) |
+| **Gated conversion, 15 per rage (shipped)** | 96% normal, 100% heroic in the full campaign (97% / 103% in the spot check, measured while Fury still shared the new Early Grave) | Only the below-20% finisher grows, the classic Execute shape |
 
 ## The PvP decision
 

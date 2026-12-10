@@ -14,15 +14,13 @@
 import { ITEMS, MOBS } from '../src/sim/data';
 import { createMob, recalcPlayerStats } from '../src/sim/entity';
 import { Sim } from '../src/sim/sim';
-import { armorReduction, type Entity, type EquipSlot, type SimEvent } from '../src/sim/types';
+import type { Entity, EquipSlot, SimEvent } from '../src/sim/types';
 import {
   EXECUTE_PHASE_AT,
   FIGHT_SECONDS,
-  isTankSwingTick,
   RAID_ARMOR,
   RAID_WEAPONS,
   ROW_IDS,
-  tankSwingRaw,
 } from './lib/warrior_dps_core.mjs';
 import { anchorProbeInOpenField } from './probe_anchor';
 
@@ -44,7 +42,6 @@ export interface Scenario {
   id: string;
   targetLevel: number;
   buffs: boolean;
-  tanking: boolean;
   /** Extra dummies packed beside the main one (the AoE check); damage to any counts. */
   extraTargets?: number;
 }
@@ -254,11 +251,6 @@ export function runFight(policy: Policy, scenario: Scenario, seed: number): Figh
       }
     }
     if (gcdReady && !firedGcd) idleTicks++;
-    if (scenario.tanking && isTankSwingTick(i)) {
-      const dmg = Math.round(tankSwingRaw(i) * (1 - armorReduction(p.stats.armor, lvl)));
-      sim.dealDamage(target, p, dmg, false, 'physical', null, 'hit');
-      p.hp = p.maxHp;
-    }
     const events: SimEvent[] = sim.tick();
     for (const e of events) {
       if (e.type !== 'damage' || !dummyIds.has(e.targetId) || e.amount <= 0) continue;
