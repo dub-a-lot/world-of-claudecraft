@@ -4,8 +4,20 @@
     { "id": "after", "label": "After: this branch" },
     { "id": "abl_mastery_10", "label": "Revert Master Armorer to 10%", "ablation": true },
     { "id": "abl_execute_flat", "label": "Revert Early Grave to flat 60 to 75", "ablation": true },
-    { "id": "abl_execute_no_extra_rage", "label": "Early Grave weapon strike, no rage conversion", "ablation": true },
-    { "id": "abl_per_rage_10", "label": "Rage conversion at 10 per point (not 15)", "ablation": true },
-    { "id": "abl_extra_rage_anywhere", "label": "Rage conversion at any target health (ungated)", "ablation": true }
+    {
+      "id": "abl_execute_no_extra_rage",
+      "label": "Early Grave weapon strike, no rage conversion",
+      "ablation": true
+    },
+    {
+      "id": "abl_per_rage_10",
+      "label": "Rage conversion at 10 per point (not 15)",
+      "ablation": true
+    },
+    {
+      "id": "abl_extra_rage_anywhere",
+      "label": "Rage conversion at any target health (ungated)",
+      "ablation": true
+    }
   ]
 }

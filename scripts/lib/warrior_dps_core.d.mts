@@ -138,6 +138,4 @@ export interface PvpSummary {
 }
 export function summarizePvp(rows: PvpRow[]): PvpSummary[];
 export function renderPvpSection(rows: PvpRow[], kits?: string[]): string;
-export function renderAoeSection(
-  rows: (RunSummary & { kit: string; policy: Policy })[],
-): string;
+export function renderAoeSection(rows: (RunSummary & { kit: string; policy: Policy })[]): string;
