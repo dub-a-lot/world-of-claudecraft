@@ -449,10 +449,10 @@ Before this pass, Battlecraft (Arms) finished a buffed single-target raid fight 
 The shipped change set, smallest found that reaches parity:
 
 1. **Master Armorer** 10% to 25% (all damage while wielding a two-hander).
-2. **Early Grave** is now a weapon strike plus 40. While the target is below 20% health it also spends up to 30 more rage at 15 damage per point (the classic Execute rage conversion with the later 30-rage cap). The rage is spent even on a miss, as the cost is.
+2. **Early Grave** is now a weapon strike plus 40. While the target is below 20% health it also spends up to 30 more rage at 15 damage per point. The rage is spent even on a miss, as the cost is.
 3. **Sudden Death** procs at 15% (was 10%) from auto-attacks AND landed weapon-damage abilities other than Early Grave (was auto-attacks only). The free Early Grave it grants converts no extra rage on a target above 20% health.
 
-Provenance, for maintainer sign-off: these are classic-era SHAPES, not classic numbers. The per-rage conversion is the classic Execute mechanic, but 15 per point is the level 60 rank's figure (the level 24 rank converted 3 per point) and the 30-rage cap and weapon-damage base are later-expansion rules. Sudden Death as a melee-hit proc is a later-expansion talent. Master Armorer's 25% is tuned against this campaign, not taken from a classic formula. Every number here is the smallest found by the sweeps that reaches parity.
+Tuning values, for maintainer sign-off: every number here (Master Armorer 25%, Early Grave +40 with 15 damage per extra rage up to 30 rage, Sudden Death 15%) was tuned against this campaign; each is the smallest the sweeps found that reaches parity.
 
 Result of the full campaign (40 seeds per finalist): Arms reaches 96.4% of Fury on normal and 99.7% on heroic, both with raid buffs. Unbuffed normal lands at 103.0%.
 
@@ -462,7 +462,7 @@ Fury, Protection and no-spec warriors are untouched: the new Early Grave is reso
 
 | Lever tried alone or as a package | Arms DPS change or result | Why not shipped |
 |---|---|---|
-| Let Arms use Reaver Strike (on-next-swing) | 0 or negative | The swing it replaces stops earning rage (the classic on-next-swing trap) |
+| Let Arms use Reaver Strike (on-next-swing) | 0 or negative | The swing it replaces stops earning rage |
 | Master Armorer 20% alone | +23 | Not enough alone; kept as part of the package at 25% |
 | Brute Swing at full weapon damage | +19 | Brute Swing is already low priority; does not fix the idle rage |
 | Early Grave weapon strike +60 alone | +4 | Only lives in the execute window |
@@ -472,7 +472,7 @@ Fury, Protection and no-spec warriors are untouched: the new Early Grave is reso
 | Sudden Death from autos only (with mastery 25%, 20%) | 345 on normal (96%) | Short of parity |
 | Gated conversion, 10 per rage | 94% on normal | Short of parity at normal |
 | Gated conversion, Master Armorer 30% | 98% normal, 105% heroic | Raises every Arms hit, so PvP time to kill drops further (8.0 sec on a warrior) |
-| **Gated conversion, 15 per rage (shipped)** | 96% normal, 100% heroic in the full campaign (97% / 103% in the spot check, measured while Fury still shared the new Early Grave) | Only the below-20% finisher grows, the classic Execute shape |
+| **Gated conversion, 15 per rage (shipped)** | 96% normal, 100% heroic in the full campaign (97% / 103% in the spot check, measured while Fury still shared the new Early Grave) | Only the below-20% finisher grows |
 
 ## The PvP decision
 

@@ -9557,10 +9557,9 @@ export function applyTalentMods(entry: KnownAbility, mods: TalentModifiers): voi
 // Battlecraft's Early Grave (the parity pass, docs/balance/battlecraft-dps/).
 // The shared base is a flat 60-75 that ignores weapon and Attack Power, weaker
 // than a Brute Swing, which left the execute window and Sudden Death as dead
-// value for Arms. Arms gets the classic finisher shape instead: a weapon strike
-// that converts the rage left after its cost into damage (the classic per-point
-// conversion, capped at 30 like the later rule), only while the target is truly
-// in execute range, so a Sudden Death cast on a healthy player cannot dump a
+// value for Arms. Arms gets a finisher instead: a weapon strike that converts
+// the rage left after its cost into damage (15 per point, capped at 30 rage),
+// only while the target is truly in execute range, so a Sudden Death cast on a healthy player cannot dump a
 // full rage bar (the PvP check). Fury (a rage builder, below), Protection and
 // no-spec keep the shared base untouched. combat/warrior_extra_rage.ts owns the
 // conversion. Exported for the balance probe's ablations, which patch it in

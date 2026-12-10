@@ -1,8 +1,6 @@
-// Classic Execute rage conversion: a weaponStrike that carries `extraRage`
-// consumes rage beyond its printed cost and turns each extra point into flat
-// bonus damage on that strike (the vanilla Execute "converting each extra point
-// of rage into N additional damage", capped like the later 30-rage rule so one
-// press cannot swallow a whole tank's bar).
+// Extra-rage conversion: a weaponStrike that carries `extraRage` consumes rage
+// beyond its printed cost and turns each extra point into flat bonus damage on
+// that strike, capped at `max` so one press cannot swallow a full rage bar.
 //
 // Called from the weaponStrike arm of effect_dispatch.ts AFTER the cost was
 // billed (casting_lifecycle spends before runEffects), so `p.resource` is the
